@@ -205,7 +205,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0.8rem 0;
+        padding: 0.5rem 0;
     }
 
     .logo {
@@ -213,22 +213,21 @@
         align-items: center;
         gap: 10px;
     }
-    .logo-img {
-        width: 60px;
-        height: 60px;
-        border-radius: var(--radius-sm);
-        object-fit: cover;
+    .logo-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
     }
-    .logo-text {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: var(--purple);
-        letter-spacing: -0.5px;
+    .logo-img {
+        display: block;
+        width: clamp(150px, 16vw, 185px);
+        height: auto;
+        object-fit: contain;
     }
 
     .nav-links {
         display: flex;
-        gap: 2rem;
+        gap: clamp(0.75rem, 2vw, 2rem);
         align-items: center;
     }
     .nav-links a {
@@ -1296,8 +1295,7 @@ display: none !important;
             font-size: 1.8rem;
         }
         .logo-img {
-            width: 45px;
-            height: 45px;
+            width: clamp(130px, 40vw, 150px);
         }
         .logo-text {
             font-size: 1rem;
@@ -1487,6 +1485,7 @@ display: none !important;
     transform: translateX(-50%);
     transition: background 0.2s;
     box-shadow: 0 0 12px rgba(0,0,0,0.3);
+    touch-action: none;
 }
 
 .ba-handle:hover,
