@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abims Prime Property | Premium Real Estate Investments</title>
+    <link rel="shortcut icon" href="img 1 edited.jpg" type="img" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo-link">
+                <div class="logo">
+                    <img src="img 1 - Copy.png" alt="Abims Prime Property Logo" class="logo-img" />
+                    <span class="logo-text">Abims Prime Property</span>
+                </div>
+            </a>
+            <nav>
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Why Us</a></li>
+                    <li><a href="#properties">Properties</a></li>
+                    <li><a href="#cleaning">Cleaning</a></li>
+                    <li><a href="#before-after">Before & After</a></li>
+                    <li><a href="#video">Video Tour</a></li>
+                    <li><a href="#contact" class="nav-cta">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== STICKY SEARCH ===== -->
+    <div class="sticky-search" id="stickySearch">
+        <div class="container">
+            <div class="search-bar-wrapper">
+                <button class="search-close-btn" id="closeSearchBtn" aria-label="Close search bar">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search properties..." id="searchInput" />
+                    <select id="propertyType">
+                        <option value="">All Types</option>
+                        <option value="Luxury">Luxury</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Residential">Residential</option>
+                        <option value="Land">Land</option>
+                        <option value="Investment">Investment</option>
+                    </select>
+                    <select id="priceRange">
+                        <option value="">Price Range</option>
+                        <option value="0-5000000">₦0 – ₦5M</option>
+                        <option value="5000000-20000000">₦5M – ₦20M</option>
+                        <option value="20000000-50000000">₦20M – ₦50M</option>
+                        <option value="50000000-100000000">₦50M – ₦100M</option>
+                        <option value="100000000+">₦100M+</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="filterProperties()"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HERO SLIDER ===== -->
+    <section class="hero-slider" id="home">
+        <div class="hero-slide active">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600&h=900&fit=crop" alt="Luxury Property" class="hero-slide-bg" />
+            <div class="hero-content">
+                <div class="trust-badge"><i class="fas fa-check-circle"></i> Trusted Real Estate Partner</div>
+                <h1>Your Trusted Partner for <span>Smart, Secure,</span> and Profitable Investments</h1>
+                <p>Helping clients secure their dream homes and build lasting wealth through strategic real estate investments</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">Contact Us Today</a>
+                    <a href="#properties" class="btn btn-outline">View Properties</a>
+                </div>
+                <div class="hero-badges">
+                    <span><i class="fas fa-check-circle"></i> Verified Properties</span>
+                    <span><i class="fas fa-credit-card"></i> Flexible Payment</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Prime Locations</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1600&h=900&fit=crop" alt="Luxury Home" class="hero-slide-bg" />
+            <div class="hero-content">
+                <div class="trust-badge"><i class="fas fa-star"></i> Premium Marketplace</div>
+                <h1>Discover Your <span>Dream Property</span> &amp; Professional Cleaning Services</h1>
+                <p>From luxury homes to expert cleaning — all in one premium platform</p>
+                <div class="hero-btns">
+                    <a href="#properties" class="btn btn-primary">Explore Properties</a>
+                    <a href="#cleaning" class="btn btn-accent">Book Cleaning</a>
+                </div>
+                <div class="hero-badges">
+                    <span><i class="fas fa-home"></i> 50+ Properties</span>
+                    <span><i class="fas fa-broom"></i> 6 Cleaning Services</span>
+                    <span><i class="fas fa-users"></i> 200+ Happy Clients</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&h=900&fit=crop" alt="Modern Living" class="hero-slide-bg" />
+            <div class="hero-content">
+                <div class="trust-badge"><i class="fas fa-gem"></i> Luxury &amp; Comfort</div>
+                <h1>Where <span>Luxury</span> Meets <span>Convenience</span></h1>
+                <p>Experience premium living with our curated collection of properties and professional cleaning services</p>
+                <div class="hero-btns">
+                    <a href="#properties" class="btn btn-primary">View Properties</a>
+                    <a href="#cleaning" class="btn btn-outline">Cleaning Services</a>
+                </div>
+                <div class="hero-badges">
+                    <span><i class="fas fa-shield-alt"></i> Secure Investment</span>
+                    <span><i class="fas fa-handshake"></i> Trusted Since 2020</span>
+                    <span><i class="fas fa-trophy"></i> Award-Winning</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="hero-arrow hero-arrow-left" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="hero-arrow hero-arrow-right" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="hero-slider-nav" id="slideNav">
+            <button class="active" data-index="0"></button>
+            <button data-index="1"></button>
+            <button data-index="2"></button>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features" id="features" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Why Choose Abims Prime Property</h2>
+            <p class="section-subtitle">Your trusted partner for smart, secure, and profitable real estate investments</p>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Verified Properties</h3>
+                    <p>Genuine lands and homes with clean titles — no worries, no stress.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>Flexible Payment Options</h3>
+                    <p>Buy at your pace, own with ease through our flexible payment plans.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Prime Locations</h3>
+                    <p>Properties positioned for comfort and high returns in strategic areas.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Investment Growth</h3>
+                    <p>Helping clients turn property ownership into wealth creation.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Client Trust</h3>
+                    <p>Integrity, transparency, and professional service in every deal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROPERTIES ===== -->
+    <section class="properties" id="properties">
+        <div class="container">
+            <h2 class="section-title">Featured Properties</h2>
+            <p class="section-subtitle">Discover our curated selection of premium properties</p>
+
+            <!-- Discount Banner -->
+            <div class="discount-banner" data-aos="zoom-in">
+                <h2><i class="fas fa-percent"></i> Special Offer</h2>
+                <p>Book a cleaning service with any property purchase and get <strong>20% off</strong> your first cleaning!</p>
+                <a href="#cleaning" class="btn">Explore Cleaning Services</a>
+            </div>
+
+            <div class="properties-grid" id="propertiesGrid">
+
+                <!-- 1. Solace City Bungalow Phase Two -->
+                <div class="property-card" data-image="img 7.jpg" data-type="Luxury" data-price="72000000">
+                    <div class="property-img" style="background-image:url('img 7.jpg')">
+                        <span class="property-badge featured">Featured</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)" aria-label="Save property"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Solace City Bungalow Phase Two</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Elerengbe, Ibeju-Lekki, Lagos</div>
+                        <div class="property-price">₦72M – ₦85M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 3–4 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3–4 Baths</span>
+                            <span><i class="fas fa-file-alt"></i> C of O</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">3-bed with BQ: ₦72M &bull; 4-bed with BQ: ₦85M &bull; 9-month payment plan</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Solace City Bungalow')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 2. Celebration Green Villa -->
+                <div class="property-card" data-image="img 3.jpg" data-type="Luxury" data-price="85000000">
+                    <div class="property-img" style="background-image:url('img 3.jpg')">
+                        <span class="property-badge trending">Trending</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Celebration Green Villa</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Idera Scheme, Eleko, Ibeju-Lekki</div>
+                        <div class="property-price">₦85,000,000</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 3 Baths</span>
+                            <span><i class="fas fa-file-alt"></i> C of O</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Luxury 3-bed fully detached bungalow + BQ &bull; Mortgage option available</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Celebration Green Villa')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 3. Lekki Picasso City -->
+                <div class="property-card" data-image="img 6.jpg" data-type="Land" data-price="21000000">
+                    <div class="property-img" style="background-image:url('img 6.jpg')">
+                        <span class="property-badge">Hot Deal</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Lekki Picasso City</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Coastal Road, Ibeju-Lekki, Lagos</div>
+                        <div class="property-price">From ₦21M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-vector-square"></i> 300–1000 SQM</span>
+                            <span><i class="fas fa-file-alt"></i> C of O</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Residential: ₦21M–₦60M &bull; Commercial: ₦40M–₦70M &bull; 6–12 month plans</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Lekki Picasso City')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 4. MKH City -->
+                <div class="property-card" data-image="img 8.jpg" data-type="Luxury" data-price="65000000">
+                    <div class="property-img" style="background-image:url('img 8.jpg')">
+                        <span class="property-badge featured">Featured</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>MKH City</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Olunde Scheme, Academy, Ibadan</div>
+                        <div class="property-price">₦65M – ₦200M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 2–4 Beds</span>
+                            <span><i class="fas fa-file-alt"></i> Governor's Consent</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Bungalows, Maisonettes, Duplex &bull; Land: ₦40M all-inclusive</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('MKH City')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 5. Bluestone Treasure Estate Phase 1 -->
+                <div class="property-card" data-image="img 4.jpg" data-type="Residential" data-price="65000000">
+                    <div class="property-img" style="background-image:url('img 4.jpg')">
+                        <span class="property-badge trending">Hot Deal</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Bluestone Treasure Estate Phase 1</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Mowetown, Lagos</div>
+                        <div class="property-price">₦65M – ₦85M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 3 Beds</span>
+                            <span><i class="fas fa-credit-card"></i> 18 Months</span>
+                            <span><i class="fas fa-file-alt"></i> C of O</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Classic: ₦65M &bull; Executive: ₦85M &bull; 18 months interest-free</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Bluestone Treasure Estate')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 6. The Emerald Duplex -->
+                <div class="property-card" data-image="img 2.jpg" data-type="Luxury" data-price="100000000">
+                    <div class="property-img" style="background-image:url('img 2.jpg')">
+                        <span class="property-badge">Luxury</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>The Emerald Duplex</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</div>
+                        <div class="property-price">Contact for Price</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 2–4 Beds</span>
+                            <span><i class="fas fa-building"></i> Fully Detached</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">2, 3 &amp; 4-bedroom fully detached duplexes &bull; Modern design</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('The Emerald Duplex')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 7. Nova Palm City -->
+                <div class="property-card" data-image="img 9.png" data-type="Investment" data-price="0">
+                    <div class="property-img" style="background-image:url('img 9.png')">
+                        <span class="property-badge featured">Investment</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Nova Palm City</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Nigeria</div>
+                        <div class="property-price">Contact for Price</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-seedling"></i> Oil Palm</span>
+                            <span><i class="fas fa-chart-line"></i> Long-Term Wealth</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">FFB model — own the land, grow the trees, create generational wealth</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Nova Palm City')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 8. Main Castle Apartment -->
+                <div class="property-card" data-image="img 10.PNG" data-type="Luxury" data-price="250000000">
+                    <div class="property-img" style="background-image:url('img 10.PNG')">
+                        <span class="property-badge trending">Premium</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Main Castle Apartment</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Maryland, Ikeja, Lagos</div>
+                        <div class="property-price">₦250M – ₦360M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 2–3 Beds</span>
+                            <span><i class="fas fa-bath"></i> 2–3 Baths</span>
+                            <span><i class="fas fa-file-alt"></i> Deed of Conveyance</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Studio, 2-bed &amp; 3-bed apartments + BQ &bull; Penthouse options</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Main Castle Apartment')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 9. De Lekki Apartments -->
+                <div class="property-card" data-image="img 7.jpg" data-type="Residential" data-price="120000000">
+                    <div class="property-img" style="background-image:url('img 7.jpg')">
+                        <span class="property-badge">Off-Plan</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>De Lekki Apartments</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Ikate, Lekki, Lagos</div>
+                        <div class="property-price">₦120M – ₦170M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-bed"></i> 1–2 Beds</span>
+                            <span><i class="fas fa-bath"></i> En-suite</span>
+                            <span><i class="fas fa-file-alt"></i> C of O</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Premium off-plan apartments &bull; 30% deposit &bull; 12-month balance</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('De Lekki Apartments')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+                <!-- 10. Co-Buy to Resell 3.0 -->
+                <div class="property-card" data-image="img 3.jpg" data-type="Investment" data-price="1000000">
+                    <div class="property-img" style="background-image:url('img 3.jpg')">
+                        <span class="property-badge featured">Investment</span>
+                        <div class="property-actions">
+                            <button onclick="event.stopPropagation();toggleFavorite(this)"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <h3>Co-Buy to Resell 3.0</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Zylus Chrystland City Estate</div>
+                        <div class="property-price">From ₦1M</div>
+                        <div class="property-meta">
+                            <span><i class="fas fa-chart-line"></i> 35–37% ROI</span>
+                            <span><i class="fas fa-clock"></i> 12 Months</span>
+                        </div>
+                        <p style="color:var(--gray);font-size:0.9rem;">Invest ₦1M–₦100M at 35% &bull; ₦101M–₦1B at 37% annual returns</p>
+                        <a href="#contact" class="btn btn-primary">Inquire Now</a>
+                        <button class="btn btn-book-clean" onclick="event.stopPropagation();openCleaningBooking('Co-Buy to Resell')"><i class="fas fa-broom"></i> Book Cleaning</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="text-align:center;margin-top:2.5rem;">
+                <p><strong>Price Range: ₦5,000,000 Upward based on your Preferences</strong></p>
+                <p style="color:var(--gray);">Contact us for detailed pricing and customized payment plans</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== POPULAR LOCATIONS ===== -->
+    <section style="background:white;padding:4rem 0;" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Popular Locations</h2>
+            <p class="section-subtitle">Explore properties in Nigeria's most sought-after areas</p>
+            <div class="locations-grid">
+                <div class="location-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=300&fit=crop" alt="Lagos" />
+                    <div class="location-overlay"><h4>Lagos</h4><p>12 Properties</p></div>
+                </div>
+                <div class="location-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&h=300&fit=crop" alt="Abuja" />
+                    <div class="location-overlay"><h4>Abuja</h4><p>8 Properties</p></div>
+                </div>
+                <div class="location-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=300&fit=crop" alt="Ibadan" />
+                    <div class="location-overlay"><h4>Ibadan</h4><p>5 Properties</p></div>
+                </div>
+                <div class="location-card" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=300&fit=crop" alt="Port Harcourt" />
+                    <div class="location-overlay"><h4>Port Harcourt</h4><p>4 Properties</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLEANING SERVICES ===== -->
+    <section class="cleaning-services" id="cleaning" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Professional Cleaning Services</h2>
+            <p class="section-subtitle">Keep your property spotless with our expert cleaning solutions</p>
+
+            <div class="services-grid" id="servicesGrid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=400&h=300&fit=crop');">
+                        <span class="service-price-tag">From ₦35,000</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(128 reviews)</span></div>
+                        <h4>Home Cleaning</h4>
+                        <p>Complete home cleaning with attention to every detail. Perfect for regular maintenance.</p>
+                        <button class="btn btn-primary" onclick="openCleaningBooking('Home Cleaning')">Book Service</button>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop');">
+                        <span class="service-price-tag">From ₦50,000</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(95 reviews)</span></div>
+                        <h4>Office Cleaning</h4>
+                        <p>Professional office cleaning to maintain a productive and hygienic work environment.</p>
+                        <button class="btn btn-primary" onclick="openCleaningBooking('Office Cleaning')">Book Service</button>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&h=300&fit=crop');">
+                        <span class="service-price-tag">From ₦80,000</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(213 reviews)</span></div>
+                        <h4>Deep Cleaning</h4>
+                        <p>Thorough deep cleaning that reaches every corner. Ideal for seasonal cleaning.</p>
+                        <button class="btn btn-primary" onclick="openCleaningBooking('Deep Cleaning')">Book Service</button>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop');">
+                        <span class="service-price-tag">From ₦120,000</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(67 reviews)</span></div>
+                        <h4>Post-Construction Cleaning</h4>
+                        <p>Complete cleanup after construction or renovation. Ready for move-in.</p>
+                        <button class="btn btn-primary" onclick="openCleaningBooking('Post-Construction Cleaning')">Book Service</button>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1560185007-5f0bb1866cab?w=400&h=300&fit=crop');">
+                        <span class="service-price-tag">From ₦60,000</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(156 reviews)</span></div>
+                        <h4>Move-In / Move-Out Cleaning</h4>
+                        <p>Stress-free cleaning for your move. We handle the mess so you don't have to.</p>
+                        <button class="btn btn-primary" onclick="openCleaningBooking('Move-In/Move-Out Cleaning')">Book Service</button>
+                    </div>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-img" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=300&fit=crop');">
+                        <span class="service-price-tag">From ₦45,000</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(89 reviews)</span></div>
+                        <h4>Property Maintenance Cleaning</h4>
+                        <p>Regular maintenance cleaning to keep your property in pristine condition.</p>
+                        <button class="btn btn-primary" onclick="openCleaningBooking('Property Maintenance Cleaning')">Book Service</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CLEANING PACKAGES ===== -->
+    <section style="background:#f0f2f5;padding:4rem 0;" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Cleaning Packages</h2>
+            <p class="section-subtitle">Choose the perfect package for your needs</p>
+            <div class="packages-grid">
+                <div class="package-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Basic</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Weekly cleaning</li>
+                        <li><i class="fas fa-check-circle"></i> 2 rooms</li>
+                        <li><i class="fas fa-check-circle"></i> Basic dusting</li>
+                        <li><i class="fas fa-check-circle"></i> Floor mopping</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openCleaningBooking('Basic Package')">Choose Plan</button>
+                </div>
+                <div class="package-card popular" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Standard</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Twice weekly cleaning</li>
+                        <li><i class="fas fa-check-circle"></i> 4 rooms</li>
+                        <li><i class="fas fa-check-circle"></i> Deep dusting</li>
+                        <li><i class="fas fa-check-circle"></i> Floor polishing</li>
+                        <li><i class="fas fa-check-circle"></i> Window cleaning</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openCleaningBooking('Standard Package')">Choose Plan</button>
+                </div>
+                <div class="package-card" data-aos="fade-up" data-aos-delay="300">
+                    <h3>Premium</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Daily cleaning</li>
+                        <li><i class="fas fa-check-circle"></i> 6+ rooms</li>
+                        <li><i class="fas fa-check-circle"></i> Full deep cleaning</li>
+                        <li><i class="fas fa-check-circle"></i> Carpet shampooing</li>
+                        <li><i class="fas fa-check-circle"></i> Upholstery cleaning</li>
+                        <li><i class="fas fa-check-circle"></i> Priority scheduling</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openCleaningBooking('Premium Package')">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section style="background:#f0f2f5;padding:4rem 0;" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">Real reviews from real people</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Abims Prime Property helped me find my dream home in Lagos. The process was seamless and the team was incredibly professional. I also used their cleaning service and my home has never looked better!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Chioma+Okonkwo&background=d4af37&color=fff" alt="Chioma Okonkwo" />
+                        <div><h5>Chioma Okonkwo</h5><small>Homeowner, Lagos</small></div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"The deep cleaning service exceeded my expectations. My office has never been so spotless. The team was punctual, professional, and thorough. Highly recommended for any business."</p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Emeka+Okafor&background=1a5276&color=fff" alt="Emeka Okafor" />
+                        <div><h5>Emeka Okafor</h5><small>Business Owner, Abuja</small></div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"I invested in a property through Abims and also used their cleaning service before moving in. The property was immaculate and the investment advice was spot on. A truly professional team."</p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Amina+Bello&background=d4af37&color=fff" alt="Amina Bello" />
+                        <div><h5>Amina Bello</h5><small>Investor, Lagos</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ===== 🔥 NEW: BEFORE & AFTER VIDEO COMPARISON ===== -->
+    <!-- ========================================================= -->
+    <section class="before-after-section" id="before-after" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Before &amp; After <span style="color:var(--secondary);">Video Comparison</span></h2>
+            <p class="section-subtitle">See the transformation — watch our properties come to life from renovation to completion</p>
+
+            <!-- Filter Tabs -->
+            <div class="ba-tabs" data-aos="fade-up" data-aos-delay="100">
+                <button class="ba-tab active" data-project="0">Solace City</button>
+                <button class="ba-tab" data-project="1">Celebration Villa</button>
+                <button class="ba-tab" data-project="2">MKH City</button>
+                <button class="ba-tab" data-project="3">Bluestone Estate</button>
+            </div>
+
+            <!-- Before/After Slider Container -->
+            <div class="ba-slider-wrapper" data-aos="fade-up" data-aos-delay="200">
+                <div class="ba-slider-container" id="baSliderContainer">
+
+                    <!-- Project 0: Solace City -->
+                    <div class="ba-slide active" data-project="0">
+                        <div class="ba-slider">
+                            <div class="ba-slider-inner">
+                                <!-- AFTER video (right / bottom layer) -->
+                                <div class="ba-after">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    <div class="ba-label after-label"><i class="fas fa-check-circle"></i> After</div>
+                                </div>
+                                <!-- BEFORE video (left / top layer with clip) -->
+                                <div class="ba-before" style="clip-path: inset(0 50% 0 0);">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    <div class="ba-label before-label"><i class="fas fa-clock"></i> Before</div>
+                                </div>
+                                <!-- Drag handle -->
+                                <div class="ba-handle" id="baHandle0">
+                                    <div class="ba-handle-line"></div>
+                                    <div class="ba-handle-circle">
+                                        <i class="fas fa-arrows-alt-h"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Controls -->
+                            <div class="ba-controls">
+                                <button class="ba-play-btn" onclick="toggleBAPlay(this)" aria-label="Play/Pause">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="ba-hint">Drag the handle to compare</span>
+                                <span class="ba-percent" id="baPercent0">50%</span>
+                            </div>
+                        </div>
+                        <div class="ba-desc">
+                            <h3>Solace City Bungalow Phase Two</h3>
+                            <p>Watch the transformation from foundation to a stunning 4-bedroom bungalow with BQ in Elerengbe, Ibeju-Lekki.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 1: Celebration Villa -->
+                    <div class="ba-slide" data-project="1">
+                        <div class="ba-slider">
+                            <div class="ba-slider-inner">
+                                <div class="ba-after">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="ba-label after-label"><i class="fas fa-check-circle"></i> After</div>
+                                </div>
+                                <div class="ba-before" style="clip-path: inset(0 50% 0 0);">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="ba-label before-label"><i class="fas fa-clock"></i> Before</div>
+                                </div>
+                                <div class="ba-handle" id="baHandle1">
+                                    <div class="ba-handle-line"></div>
+                                    <div class="ba-handle-circle">
+                                        <i class="fas fa-arrows-alt-h"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ba-controls">
+                                <button class="ba-play-btn" onclick="toggleBAPlay(this)" aria-label="Play/Pause">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="ba-hint">Drag the handle to compare</span>
+                                <span class="ba-percent" id="baPercent1">50%</span>
+                            </div>
+                        </div>
+                        <div class="ba-desc">
+                            <h3>Celebration Green Villa</h3>
+                            <p>From bare land to a luxurious 3-bed fully detached bungalow with BQ in Idera Scheme, Eleko, Ibeju-Lekki.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: MKH City -->
+                    <div class="ba-slide" data-project="2">
+                        <div class="ba-slider">
+                            <div class="ba-slider-inner">
+                                <div class="ba-after">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="ba-label after-label"><i class="fas fa-check-circle"></i> After</div>
+                                </div>
+                                <div class="ba-before" style="clip-path: inset(0 50% 0 0);">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="ba-label before-label"><i class="fas fa-clock"></i> Before</div>
+                                </div>
+                                <div class="ba-handle" id="baHandle2">
+                                    <div class="ba-handle-line"></div>
+                                    <div class="ba-handle-circle">
+                                        <i class="fas fa-arrows-alt-h"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ba-controls">
+                                <button class="ba-play-btn" onclick="toggleBAPlay(this)" aria-label="Play/Pause">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="ba-hint">Drag the handle to compare</span>
+                                <span class="ba-percent" id="baPercent2">50%</span>
+                            </div>
+                        </div>
+                        <div class="ba-desc">
+                            <h3>MKH City</h3>
+                            <p>See the evolution of this premium estate in Olunde Scheme, Academy, Ibadan — from concept to stunning homes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Bluestone Estate -->
+                    <div class="ba-slide" data-project="3">
+                        <div class="ba-slider">
+                            <div class="ba-slider-inner">
+                                <div class="ba-after">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="ba-label after-label"><i class="fas fa-check-circle"></i> After</div>
+                                </div>
+                                <div class="ba-before" style="clip-path: inset(0 50% 0 0);">
+                                    <video class="ba-video" muted loop playsinline poster="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=450&fit=crop">
+                                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                    </video>
+                                    <div class="ba-label before-label"><i class="fas fa-clock"></i> Before</div>
+                                </div>
+                                <div class="ba-handle" id="baHandle3">
+                                    <div class="ba-handle-line"></div>
+                                    <div class="ba-handle-circle">
+                                        <i class="fas fa-arrows-alt-h"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ba-controls">
+                                <button class="ba-play-btn" onclick="toggleBAPlay(this)" aria-label="Play/Pause">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <span class="ba-hint">Drag the handle to compare</span>
+                                <span class="ba-percent" id="baPercent3">50%</span>
+                            </div>
+                        </div>
+                        <div class="ba-desc">
+                            <h3>Bluestone Treasure Estate Phase 1</h3>
+                            <p>Watch the transformation of this sought-after estate in Mowetown, Lagos — from raw land to executive homes.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="text-align:center;margin-top:2rem;color:var(--gray);font-size:0.9rem;">
+                <i class="fas fa-info-circle"></i> Hover over the video and use the slider handle to compare Before &amp; After. Click play to watch the transformation.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIDEO SECTION ===== -->
+    <section class="video-section" id="video" style="background:var(--dark);color:white;padding:4rem 0;text-align:center;">
+        <div class="container">
+            <h2 class="section-title" style="color:white;">Property Video Tour</h2>
+            <p style="max-width:700px;margin:0 auto 2rem;color:#ddd;">Take a virtual tour of our premium properties and see why Abims Prime Property is your trusted real estate partner.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:900px;margin:0 auto;">
+                <div class="video-wrapper" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);">
+                    <iframe src="video (1).mp4" title="Property Tour" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+                </div>
+                <div class="video-wrapper" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);">
+                    <iframe src="video (2).mp4" title="Property Tour" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+                </div>
+                <div class="video-wrapper" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);">
+                    <iframe src="video (3).mp4" title="Property Tour" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+                </div>
+                <div class="video-wrapper" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);">
+                    <iframe src="video (4).mp4" title="Property Tour" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+                </div>
+            </div>
+            <p style="margin-top:2rem;color:#ddd;font-style:italic;">Can't see the video? <a href="#contact" style="color:var(--secondary);">Contact us</a> to schedule an in-person tour.</p>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta" data-aos="fade-up">
+        <div class="container">
+            <h2>Don't Just Buy Property — Invest in Peace of Mind and Future Wealth</h2>
+            <p>With Abims Prime Property, you're not just acquiring real estate; you're securing your future and building generational wealth through smart investments.</p>
+            <a href="#contact" class="btn btn-primary" style="background:var(--secondary);color:var(--dark);">Start Your Investment Journey Today</a>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">We're here to help you find the perfect property or cleaning service</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><h4>Address</h4><p>82 Association Road Voera Estate, Arepo, Ogun State</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div><h4>Phone</h4><p>08072403286</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div><h4>WhatsApp</h4><p>07062944139</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div><h4>Email</h4><p>abimbolaolufunke03@gmail.com</p></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div><h4>Business Hours</h4><p>Monday - Saturday: 9am - 6pm</p></div>
+                    </div>
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+                        <span class="trust-badge"><i class="fas fa-check-circle"></i> Verified Business</span>
+                        <span class="trust-badge"><i class="fas fa-star"></i> High Rating</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="property">Property Interest</label>
+                            <select id="property" class="form-control">
+                                <option value="">Select a property</option>
+                                <option value="Solace City Bungalow">Solace City Bungalow</option>
+                                <option value="Celebration Green Villa">Celebration Green Villa</option>
+                                <option value="Lekki Picasso City">Lekki Picasso City</option>
+                                <option value="MKH City">MKH City</option>
+                                <option value="Bluestone Treasure Estate">Bluestone Treasure Estate</option>
+                                <option value="The Emerald Duplex">The Emerald Duplex</option>
+                                <option value="Nova Palm City">Nova Palm City</option>
+                                <option value="Main Castle Apartment">Main Castle Apartment</option>
+                                <option value="De Lekki Apartments">De Lekki Apartments</option>
+                                <option value="Co-Buy to Resell">Co-Buy to Resell</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message via WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">Abims Prime Property</div>
+                    <p>Your trusted partner for smart, secure, and profitable real estate investments. Helping clients secure their dream homes and build lasting wealth.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61561855746634"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://vm.tiktok.com/ZSHckNqoapkXw-cSPbZ/"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/abims436?igsh=aGtjbnZodDcxa2c0"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Why Choose Us</a></li>
+                        <li><a href="#properties">Properties</a></li>
+                        <li><a href="#cleaning">Cleaning Services</a></li>
+                        <li><a href="#before-after">Before & After</a></li>
+                        <li><a href="#video">Video Tour</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Services</h3>
+                    <ul>
+                        <li>Property Sales</li>
+                        <li>Land Acquisition</li>
+                        <li>Investment Advisory</li>
+                        <li>Property Management</li>
+                        <li>Professional Cleaning</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 82 Association Road Voera Estate, Arepo</li>
+                        <li><i class="fas fa-phone"></i> 08072403286</li>
+                        <li><i class="fab fa-whatsapp"></i> 07062944139</li>
+                        <li><i class="fas fa-envelope"></i> abimbolaolufunke03@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Abims Prime Property. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/2347062944139" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== MODALS ===== -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" id="closeImageModal">&times;</span>
+        <img class="modal-content" id="modalImage" />
+    </div>
+
+    <div id="videoModal" class="video-modal">
+        <span class="close-video-modal" id="closeVideoModal">&times;</span>
+        <div class="video-modal-content">
+            <video id="modalVideo" controls>Your browser does not support the video tag.</video>
+        </div>
+    </div>
+
+    <!-- ===== CLEANING BOOKING MODAL ===== -->
+    <div id="cleaningModal" class="modal" style="z-index:3000;">
+        <span class="close-modal" id="closeCleaningModal">&times;</span>
+        <div style="background:white;max-width:500px;margin:5% auto;padding:2.5rem;border-radius:var(--radius);position:relative;">
+            <h2 style="color:var(--primary);">Book Cleaning Service</h2>
+            <p style="color:var(--gray);margin-bottom:1.5rem;">Fill in your details and we'll get back to you shortly.</p>
+            <form id="cleaningBookingForm">
+                <div class="form-group">
+                    <label>Service</label>
+                    <input type="text" id="cleaningServiceName" class="form-control" readonly style="background:#f0f2f5;" />
+                </div>
+                <div class="form-group">
+                    <label for="cleanName">Full Name</label>
+                    <input type="text" id="cleanName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="cleanPhone">Phone Number</label>
+                    <input type="tel" id="cleanPhone" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="cleanEmail">Email Address</label>
+                    <input type="email" id="cleanEmail" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="cleanAddress">Property Address</label>
+                    <input type="text" id="cleanAddress" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="cleanDate">Preferred Date</label>
+                    <input type="date" id="cleanDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label for="cleanNotes">Special Notes</label>
+                    <textarea id="cleanNotes" class="form-control" rows="3" placeholder="Any special instructions..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== AOS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+
+    <!-- ===== INLINE BEFORE/AFTER SCRIPTS ===== -->
+    <script>
+        // ===== BEFORE/AFTER SLIDER ENGINE =====
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- Tab switching ---
+            const tabs = document.querySelectorAll('.ba-tab');
+            const slides = document.querySelectorAll('.ba-slide');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const project = this.dataset.project;
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    slides.forEach(s => {
+                        s.classList.toggle('active', s.dataset.project === project);
+                    });
+                    // Re-init handles after tab change
+                    setTimeout(initAllHandles, 100);
+                });
+            });
+
+            // --- Handle dragging for each slider ---
+            function initAllHandles() {
+                const containers = document.querySelectorAll('.ba-slider-inner');
+                containers.forEach((container, idx) => {
+                    const handle = container.querySelector('.ba-handle');
+                    const before = container.querySelector('.ba-before');
+                    const percentSpan = document.getElementById('baPercent' + idx);
+                    if (!handle || !before) return;
+
+                    let isDragging = false;
+                    const slider = container.closest('.ba-slider');
+
+                    function updateSlider(e) {
+                        const rect = slider.getBoundingClientRect();
+                        const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+                        let percent = Math.min(Math.max((x / rect.width) * 100, 5), 95);
+                        before.style.clipPath = 'inset(0 ' + (100 - percent) + '% 0 0)';
+                        if (percentSpan) percentSpan.textContent = Math.round(percent) + '%';
+                        // Move handle
+                        handle.style.left = percent + '%';
+                    }
+
+                    function startDrag(e) {
+                        isDragging = true;
+                        handle.classList.add('dragging');
+                        e.preventDefault();
+                    }
+
+                    function endDrag() {
+                        isDragging = false;
+                        handle.classList.remove('dragging');
+                    }
+
+                    function moveDrag(e) {
+                        if (!isDragging) return;
+                        updateSlider(e);
+                        e.preventDefault();
+                    }
+
+                    // Mouse events
+                    handle.addEventListener('mousedown', startDrag);
+                    document.addEventListener('mousemove', moveDrag);
+                    document.addEventListener('mouseup', endDrag);
+
+                    // Touch events
+                    handle.addEventListener('touchstart', startDrag, { passive: false });
+                    document.addEventListener('touchmove', moveDrag, { passive: false });
+                    document.addEventListener('touchend', endDrag);
+
+                    // Click on slider to jump
+                    slider.addEventListener('click', function(e) {
+                        if (e.target.closest('.ba-handle') || e.target.closest('.ba-controls') || e.target
+                            .closest('.ba-play-btn')) return;
+                        updateSlider(e);
+                    });
+
+                    // Set initial position
+                    setTimeout(() => {
+                        const rect = slider.getBoundingClientRect();
+                        if (rect.width > 0) {
+                            updateSlider({ clientX: rect.left + rect.width * 0.5 });
+                        }
+                    }, 100);
+
+                    // Store cleanup
+                    container._baCleanup = function() {
+                        document.removeEventListener('mousemove', moveDrag);
+                        document.removeEventListener('mouseup', endDrag);
+                        document.removeEventListener('touchmove', moveDrag);
+                        document.removeEventListener('touchend', endDrag);
+                    };
+                });
+            }
+
+            // --- Video play/pause toggle ---
+            window.toggleBAPlay = function(btn) {
+                const slider = btn.closest('.ba-slider');
+                const videos = slider.querySelectorAll('.ba-video');
+                const icon = btn.querySelector('i');
+
+                if (icon.classList.contains('fa-play')) {
+                    videos.forEach(v => {
+                        v.play().catch(() => {});
+                        v.muted = false;
+                    });
+                    icon.className = 'fas fa-pause';
+                    btn.classList.add('playing');
+                } else {
+                    videos.forEach(v => {
+                        v.pause();
+                    });
+                    icon.className = 'fas fa-play';
+                    btn.classList.remove('playing');
+                }
+            };
+
+            // --- Auto-play videos when visible (muted initially) ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const videos = entry.target.querySelectorAll('.ba-video');
+                        videos.forEach(v => {
+                            v.play().catch(() => {});
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            document.querySelectorAll('.ba-slider').forEach(slider => {
+                observer.observe(slider);
+            });
+
+            // Init handles after load
+            window.addEventListener('load', function() {
+                setTimeout(initAllHandles, 300);
+            });
+
+            // Also init after AOS animations complete
+            document.addEventListener('aos:in', function() {
+                setTimeout(initAllHandles, 200);
+            });
+
+            // Re-init on resize
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(initAllHandles, 200);
+            });
+
+            // Expose init for debugging
+            window.initBA = initAllHandles;
+
+        });
+    </script>
+
+</body>
+</html>
