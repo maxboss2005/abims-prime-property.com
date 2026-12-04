@@ -1,2 +1,13 @@
 git init
 git add .
+git commit -m "Initial commit"
+
+git remote add origin https://github.com/maxboss2005/abims-prime-property.com.git
+git branch -M main
+git push -u origin main
+
+# making changes
+git add .
+git commit -m "Initial commit"
+git pull #optional if to get from github
+git push
