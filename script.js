@@ -1,279 +1,416 @@
-// ===== AOS INIT =====
-    AOS.init({
-        duration: 800,
-        once: true,
-        offset: 50
-    });
+(function () {
+    'use strict';
 
-    // ===== MOBILE MENU =====
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const navLinks = document.querySelector('.nav-links');
-    mobileMenuBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const propertyCards = $$('.property-card');
+    const favoritesKey = 'abims-saved-properties';
+    const whatsappNumber = '2347062944139';
 
-    // Close menu on link click
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
+    if (window.AOS) {
+        window.AOS.init({
+            duration: 650,
+            once: true,
+            offset: 50
         });
-    });
+    } else {
+        $$('[data-aos]').forEach(element => element.removeAttribute('data-aos'));
+    }
 
+    // Mobile navigation
+    const mobileMenuBtn = $('.mobile-menu-btn');
+    const navLinks = $('.nav-links');
 
+    function closeMobileMenu() {
+        if (!mobileMenuBtn || !navLinks) return;
+        navLinks.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
 
-    // ===== HERO SLIDER =====
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        $$('.nav-links a').forEach(link => link.addEventListener('click', closeMobileMenu));
+        document.addEventListener('click', event => {
+            if (!navLinks.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+    }
+
+    // Hero carousel
+    const slides = $$('.hero-slide');
+    const slideButtons = $$('.hero-slider-nav button');
+    const heroSlider = $('.hero-slider');
     let currentSlide = 0;
-    const slides = document.querySelectorAll('.hero-slide');
-    const navButtons = document.querySelectorAll('.hero-slider-nav button');
+    let slideTimer;
+    let carouselPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function showSlide(index) {
-        slides.forEach((slide, i) => {
-            slide.classList.toggle('active', i === index);
+        if (!slides.length) return;
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, slideIndex) => {
+            const isActive = slideIndex === currentSlide;
+            slide.classList.toggle('active', isActive);
+            slide.setAttribute('aria-hidden', String(!isActive));
+            slide.toggleAttribute('inert', !isActive);
         });
-        navButtons.forEach((btn, i) => {
-            btn.classList.toggle('active', i === index);
+
+        slideButtons.forEach((button, buttonIndex) => {
+            const isActive = buttonIndex === currentSlide;
+            button.classList.toggle('active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
         });
-        currentSlide = index;
     }
 
-    function changeSlide(direction) {
-        let newIndex = currentSlide + direction;
-        if (newIndex < 0) newIndex = slides.length - 1;
-        if (newIndex >= slides.length) newIndex = 0;
-        showSlide(newIndex);
+    function stopCarousel() {
+        window.clearInterval(slideTimer);
     }
 
-    navButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            showSlide(parseInt(btn.dataset.index));
+    function startCarousel() {
+        stopCarousel();
+        if (carouselPaused || slides.length < 2 || heroSlider?.contains(document.activeElement)) return;
+        slideTimer = window.setInterval(() => showSlide(currentSlide + 1), 6500);
+    }
+
+    window.changeSlide = direction => {
+        showSlide(currentSlide + direction);
+        startCarousel();
+    };
+
+    slideButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            showSlide(index);
+            startCarousel();
         });
     });
 
-    // Auto slide
-    let slideInterval = setInterval(() => changeSlide(1), 5000);
+    if (heroSlider) {
+        heroSlider.addEventListener('mouseenter', stopCarousel);
+        heroSlider.addEventListener('mouseleave', startCarousel);
+        heroSlider.addEventListener('focusin', stopCarousel);
+        heroSlider.addEventListener('focusout', event => {
+            if (!heroSlider.contains(event.relatedTarget)) startCarousel();
+        });
+    }
 
-    // Pause on hover
-    const heroSlider = document.querySelector('.hero-slider');
-    heroSlider.addEventListener('mouseenter', () => clearInterval(slideInterval));
-    heroSlider.addEventListener('mouseleave', () => {
-        slideInterval = setInterval(() => changeSlide(1), 5000);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopCarousel();
+        else startCarousel();
     });
+    showSlide(0);
+    startCarousel();
 
-    // ===== STICKY SEARCH =====
-    const stickySearch = document.getElementById('stickySearch');
-    const heroSection = document.querySelector('.hero-slider');
+    // Sticky property search
+    const stickySearch = $('#stickySearch');
+    const heroSection = $('.hero-slider');
+    let searchDismissed = false;
 
-    window.addEventListener('scroll', () => {
-        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
-        if (window.scrollY > heroBottom - 100) {
-            stickySearch.classList.add('visible');
-        } else {
+    function updateStickySearch() {
+        if (!stickySearch || !heroSection) return;
+        const shouldShow = window.scrollY > heroSection.offsetTop + heroSection.offsetHeight - 100;
+        if (!shouldShow) searchDismissed = false;
+        stickySearch.classList.toggle('visible', shouldShow && !searchDismissed);
+    }
+
+    if (stickySearch && heroSection) {
+        window.addEventListener('scroll', updateStickySearch, { passive: true });
+        window.addEventListener('resize', updateStickySearch);
+        $('#closeSearchBtn')?.addEventListener('click', () => {
+            searchDismissed = true;
             stickySearch.classList.remove('visible');
-        }
-    });
-
-    const closeSearchBtn = document.getElementById('closeSearchBtn');
-
-
-closeSearchBtn.addEventListener('click', function(e) {
-e.stopPropagation();
-stickySearch.classList.add('hidden');
-// Optionally save preference in localStorage
-localStorage.setItem('searchBarClosed', 'true');
-});
-
-
-
-    // ===== IMAGE MODAL =====
-    const imageModal = document.getElementById('imageModal');
-    const modalImage = document.getElementById('modalImage');
-    const closeImageModal = document.getElementById('closeImageModal');
-
-    document.querySelectorAll('.property-card:not([data-video])').forEach(card => {
-        card.addEventListener('click', function(e) {
-            if (e.target.closest('.btn') || e.target.closest('.property-actions') || e.target.closest(
-                    '.btn-book-clean')) return;
-            const imgSrc = this.dataset.image;
-            if (imgSrc) {
-                imageModal.style.display = 'block';
-                modalImage.src = imgSrc;
-            }
         });
-    });
-
-    closeImageModal.addEventListener('click', () => {
-        imageModal.style.display = 'none';
-    });
-    window.addEventListener('click', (e) => {
-        if (e.target === imageModal) imageModal.style.display = 'none';
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') imageModal.style.display = 'none';
-    });
-
-    // ===== VIDEO MODAL =====
-    const videoModal = document.getElementById('videoModal');
-    const modalVideo = document.getElementById('modalVideo');
-    const closeVideoModal = document.getElementById('closeVideoModal');
-
-    document.querySelectorAll('.property-card[data-video]').forEach(card => {
-        card.addEventListener('click', function(e) {
-            if (e.target.closest('.btn') || e.target.closest('.property-actions') || e.target.closest(
-                    '.btn-book-clean')) return;
-            const videoSrc = this.dataset.video;
-            if (videoSrc) {
-                videoModal.style.display = 'block';
-                modalVideo.src = videoSrc;
-                modalVideo.play().catch(() => {});
-            }
-        });
-    });
-
-    closeVideoModal.addEventListener('click', () => {
-        videoModal.style.display = 'none';
-        modalVideo.pause();
-        modalVideo.currentTime = 0;
-    });
-    window.addEventListener('click', (e) => {
-        if (e.target === videoModal) {
-            videoModal.style.display = 'none';
-            modalVideo.pause();
-            modalVideo.currentTime = 0;
-        }
-    });
-
-    // ===== CLEANING BOOKING MODAL =====
-    const cleaningModal = document.getElementById('cleaningModal');
-    const closeCleaningModal = document.getElementById('closeCleaningModal');
-    const cleaningServiceName = document.getElementById('cleaningServiceName');
-
-    function openCleaningBooking(serviceName) {
-        cleaningServiceName.value = serviceName || 'General Cleaning';
-        cleaningModal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
+        updateStickySearch();
     }
 
-    closeCleaningModal.addEventListener('click', () => {
-        cleaningModal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
-    window.addEventListener('click', (e) => {
-        if (e.target === cleaningModal) {
-            cleaningModal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
+    // Property search and filters
+    const searchInput = $('#searchInput');
+    const typeFilter = $('#propertyType');
+    const priceFilter = $('#priceRange');
+    const resultsSummary = $('#propertyResultsSummary');
+    const emptyState = $('#propertyEmptyState');
+    const clearFiltersButton = $('#clearPropertyFilters');
 
-    // Cleaning booking form submission
-    document.getElementById('cleaningBookingForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const service = document.getElementById('cleaningServiceName').value;
-        const name = document.getElementById('cleanName').value;
-        const phone = document.getElementById('cleanPhone').value;
-        const email = document.getElementById('cleanEmail').value;
-        const address = document.getElementById('cleanAddress').value;
-        const date = document.getElementById('cleanDate').value;
-        const notes = document.getElementById('cleanNotes').value;
+    function matchesPrice(price, range) {
+        if (!range) return true;
+        if (!Number.isFinite(price) || price <= 0) return false;
+        const openRange = range.match(/^(\d+)\+$/);
+        if (openRange) return price >= Number(openRange[1]);
 
-        const msg =
-            `New Cleaning Booking:%0A%0A*Service:* ${service}%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Address:* ${address}%0A*Date:* ${date}%0A*Notes:* ${notes}`;
-        window.open(`https://wa.me/2347062944139?text=${msg}`, '_blank');
-        cleaningModal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        this.reset();
-    });
-
-    // ===== CONTACT FORM =====
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const name = document.getElementById('name').value;
-        const email = document.getElementById('email').value;
-        const phone = document.getElementById('phone').value;
-        const property = document.getElementById('property').value;
-        const message = document.getElementById('message').value;
-
-        const msg =
-            `New Inquiry from Abims Prime Property Website:%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Phone:* ${phone}%0A*Property Interest:* ${property}%0A*Message:* ${message}`;
-        window.open(`https://wa.me/2347062944139?text=${msg}`, '_blank');
-        this.reset();
-    });
-
-    // ===== FAVORITE TOGGLE =====
-    function toggleFavorite(btn) {
-        btn.classList.toggle('saved');
-        const icon = btn.querySelector('i');
-        if (btn.classList.contains('saved')) {
-            icon.className = 'fas fa-heart';
-            btn.style.background = 'var(--accent)';
-            btn.style.color = 'white';
-        } else {
-            icon.className = 'far fa-heart';
-            btn.style.background = 'rgba(255,255,255,0.9)';
-            btn.style.color = 'var(--dark)';
-        }
+        const closedRange = range.match(/^(\d+)-(\d+)$/);
+        if (!closedRange) return true;
+        return price >= Number(closedRange[1]) && price <= Number(closedRange[2]);
     }
 
-    // ===== PROPERTY FILTER =====
-    function filterProperties() {
-        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-        const type = document.getElementById('propertyType').value;
-        const price = document.getElementById('priceRange').value;
+    window.filterProperties = function () {
+        const term = searchInput ? searchInput.value.trim().toLocaleLowerCase() : '';
+        const selectedType = typeFilter ? typeFilter.value : '';
+        const selectedPrice = priceFilter ? priceFilter.value : '';
+        let visibleCount = 0;
 
-        document.querySelectorAll('.property-card').forEach(card => {
-            let show = true;
-            const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-            const location = card.querySelector('.property-location')?.textContent.toLowerCase() || '';
+        propertyCards.forEach(card => {
+            const title = $('.property-info h3', card)?.textContent.toLocaleLowerCase() || '';
+            const location = $('.property-location', card)?.textContent.toLocaleLowerCase() || '';
             const cardType = card.dataset.type || '';
-            const cardPrice = parseInt(card.dataset.price) || 0;
+            const cardPrice = Number(card.dataset.price);
+            const isVisible = (!term || title.includes(term) || location.includes(term)) &&
+                (!selectedType || cardType === selectedType) &&
+                matchesPrice(cardPrice, selectedPrice);
 
-            if (searchTerm && !title.includes(searchTerm) && !location.includes(searchTerm)) show = false;
-            if (type && cardType !== type) show = false;
-            if (price) {
-                const [min, max] = price.split('-').map(Number);
-                if (price.endsWith('+')) {
-                    if (cardPrice < parseInt(price)) show = false;
-                } else if (max && (cardPrice < min || cardPrice > max)) {
-                    show = false;
-                }
-            }
-            card.style.display = show ? '' : 'none';
+            card.hidden = !isVisible;
+            if (isVisible) visibleCount += 1;
         });
+
+        if (resultsSummary) {
+            resultsSummary.textContent = `Showing ${visibleCount} of ${propertyCards.length} properties`;
+        }
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+        if (clearFiltersButton) {
+            clearFiltersButton.hidden = !term && !selectedType && !selectedPrice;
+        }
+    };
+
+    searchInput?.addEventListener('input', window.filterProperties);
+    typeFilter?.addEventListener('change', window.filterProperties);
+    priceFilter?.addEventListener('change', window.filterProperties);
+    clearFiltersButton?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (typeFilter) typeFilter.value = '';
+        if (priceFilter) priceFilter.value = '';
+        window.filterProperties();
+        searchInput?.focus();
+    });
+    window.filterProperties();
+
+    // Saved properties
+    function readFavorites() {
+        try {
+            const saved = JSON.parse(window.localStorage.getItem(favoritesKey) || '[]');
+            return Array.isArray(saved) ? saved.filter(item => typeof item === 'string') : [];
+        } catch (error) {
+            console.warn('Saved properties could not be loaded.', error);
+            return [];
+        }
     }
 
-    // Search input live filter
-    document.getElementById('searchInput').addEventListener('input', filterProperties);
-    document.getElementById('propertyType').addEventListener('change', filterProperties);
-    document.getElementById('priceRange').addEventListener('change', filterProperties);
+    let favorites = readFavorites();
 
-    // ===== SCROLL EFFECT HEADER =====
-    window.addEventListener('scroll', () => {
-        const header = document.querySelector('header');
-        if (window.scrollY > 50) {
-            header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.12)';
-            header.style.background = 'rgba(255,255,255,0.98)';
-        } else {
-            header.style.boxShadow = 'var(--shadow)';
-            header.style.background = 'rgba(255,255,255,0.95)';
+    function saveFavorites() {
+        try {
+            window.localStorage.setItem(favoritesKey, JSON.stringify(favorites));
+        } catch (error) {
+            console.warn('Saved properties could not be stored in this browser.', error);
+        }
+    }
+
+    function setFavoriteState(button, isSaved) {
+        const title = $('.property-info h3', button.closest('.property-card'))?.textContent.trim() || 'property';
+        const icon = $('i', button);
+        button.classList.toggle('saved', isSaved);
+        button.setAttribute('aria-pressed', String(isSaved));
+        button.setAttribute('aria-label', `${isSaved ? 'Remove' : 'Save'} ${title} ${isSaved ? 'from' : 'to'} saved properties`);
+        if (icon) icon.className = isSaved ? 'fas fa-heart' : 'far fa-heart';
+    }
+
+    propertyCards.forEach(card => {
+        const button = $('.property-actions button', card);
+        const title = $('.property-info h3', card)?.textContent.trim();
+        if (button && title) {
+            setFavoriteState(button, favorites.includes(title));
         }
     });
 
-    // ===== SMOOTH SCROLL =====
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const target = this.getAttribute('href');
-            if (target === '#') return;
-            const element = document.querySelector(target);
-            if (element) {
-                e.preventDefault();
-                const offset = 80;
-                window.scrollTo({
-                    top: element.offsetTop - offset,
-                    behavior: 'smooth'
-                });
-            }
+    window.toggleFavorite = function (button) {
+        const card = button.closest('.property-card');
+        const title = $('.property-info h3', card)?.textContent.trim();
+        if (!title) return;
+
+        const isSaved = favorites.includes(title);
+        favorites = isSaved ? favorites.filter(item => item !== title) : [...favorites, title];
+        setFavoriteState(button, !isSaved);
+        saveFavorites();
+    };
+
+    // Property photos open a keyboard-accessible image preview.
+    const imageModal = $('#imageModal');
+    const modalImage = $('#modalImage');
+    const videoModal = $('#videoModal');
+    const modalVideo = $('#modalVideo');
+    const cleaningModal = $('#cleaningModal');
+    let activeModal = null;
+    let modalReturnFocus = null;
+
+    function openModal(modal, focusTarget) {
+        if (!modal) return;
+        activeModal = modal;
+        modalReturnFocus = document.activeElement;
+        modal.style.display = 'flex';
+        document.body.classList.add('modal-open');
+        focusTarget?.focus();
+    }
+
+    function closeModal(modal) {
+        if (!modal) return;
+        modal.style.display = 'none';
+        if (modal === videoModal && modalVideo) {
+            modalVideo.pause();
+            modalVideo.removeAttribute('src');
+            modalVideo.load();
+        }
+        if (modal === cleaningModal) $('#cleaningBookingForm')?.reset();
+        if (activeModal === modal) {
+            activeModal = null;
+            document.body.classList.remove('modal-open');
+            modalReturnFocus?.focus();
+            modalReturnFocus = null;
+        }
+    }
+
+    function showPropertyImage(card) {
+        const imageSource = card.dataset.image;
+        if (!imageSource || !modalImage || !imageModal) return;
+        modalImage.src = imageSource;
+        modalImage.alt = $('.property-info h3', card)?.textContent.trim() || 'Property photograph';
+        openModal(imageModal, $('#closeImageModal'));
+    }
+
+    propertyCards.forEach(card => {
+        const previewButton = $('.property-image-preview', card);
+        const title = $('.property-info h3', card)?.textContent.trim() || 'property';
+        if (!previewButton) return;
+        previewButton.setAttribute('aria-label', `View ${title} photo`);
+        previewButton.addEventListener('click', () => showPropertyImage(card));
+    });
+
+    $('#closeImageModal')?.addEventListener('click', () => closeModal(imageModal));
+    $('#closeVideoModal')?.addEventListener('click', () => closeModal(videoModal));
+    $('#closeCleaningModal')?.addEventListener('click', () => closeModal(cleaningModal));
+
+    [imageModal, videoModal, cleaningModal].forEach(modal => {
+        modal?.addEventListener('click', event => {
+            if (event.target === modal) closeModal(modal);
         });
     });
 
-    console.log('🏠 Abims Prime Property - Premium Marketplace Platform Loaded!');
-    console.log('✨ Features: Real Estate + Cleaning Services');
-    console.log('📱 Fully Responsive | Modern UI | Micro-interactions');
+    document.addEventListener('keydown', event => {
+        if (!activeModal) return;
+        if (event.key === 'Escape') {
+            closeModal(activeModal);
+            return;
+        }
+        if (event.key !== 'Tab') return;
+
+        const focusable = $$('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), video[controls]', activeModal)
+            .filter(element => element.getClientRects().length > 0);
+        if (!focusable.length) {
+            event.preventDefault();
+            activeModal.focus();
+            return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    $$('.property-card[data-video]').forEach(card => {
+        card.addEventListener('click', event => {
+            if (event.target.closest('a, button')) return;
+            const videoSource = card.dataset.video;
+            if (!videoSource || !modalVideo) return;
+            modalVideo.src = videoSource;
+            openModal(videoModal, $('#closeVideoModal'));
+            modalVideo.play().catch(error => console.warn('Property video could not start.', error));
+        });
+    });
+
+    // Cleaning bookings
+    const cleaningServiceName = $('#cleaningServiceName');
+    const cleanDate = $('#cleanDate');
+
+    if (cleanDate) {
+        cleanDate.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+            .toISOString()
+            .slice(0, 10);
+    }
+
+    window.openCleaningBooking = function (serviceName) {
+        if (cleaningServiceName) cleaningServiceName.value = serviceName || 'General Cleaning';
+        openModal(cleaningModal, $('#cleanName'));
+    };
+
+    function openWhatsAppMessage(message) {
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    $('#cleaningBookingForm')?.addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const fieldValue = id => $(`#${id}`, form)?.value.trim() || '';
+        const message = [
+            'New Cleaning Booking:',
+            '',
+            `Service: ${fieldValue('cleaningServiceName')}`,
+            `Name: ${fieldValue('cleanName')}`,
+            `Phone: ${fieldValue('cleanPhone')}`,
+            `Email: ${fieldValue('cleanEmail')}`,
+            `Address: ${fieldValue('cleanAddress')}`,
+            `Preferred date: ${fieldValue('cleanDate')}`,
+            `Notes: ${fieldValue('cleanNotes') || 'None'}`
+        ].join('\n');
+
+        openWhatsAppMessage(message);
+        closeModal(cleaningModal);
+    });
+
+    // Inquiry links preselect the relevant property in the contact form.
+    const propertySelect = $('#property');
+    $$('.property-card .property-info > a[href="#contact"]').forEach(link => {
+        link.addEventListener('click', () => {
+            if (!propertySelect) return;
+            const title = $('.property-info h3', link.closest('.property-card'))?.textContent.trim() || '';
+            const matchingOption = Array.from(propertySelect.options).find(option =>
+                option.value && title.toLocaleLowerCase().startsWith(option.value.toLocaleLowerCase())
+            );
+            if (matchingOption) propertySelect.value = matchingOption.value;
+        });
+    });
+
+    // Contact form sends a readable, correctly encoded WhatsApp message.
+    $('#contactForm')?.addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const value = id => $(`#${id}`, form)?.value.trim() || '';
+        const message = [
+            'New Inquiry from Abims Prime Property Website:',
+            '',
+            `Name: ${value('name')}`,
+            `Email: ${value('email')}`,
+            `Phone: ${value('phone')}`,
+            `Property interest: ${value('property') || 'Not specified'}`,
+            `Message: ${value('message')}`
+        ].join('\n');
+
+        openWhatsAppMessage(message);
+        form.reset();
+    });
+
+    // Header treatment on scroll
+    const header = $('header');
+    if (header) {
+        const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+        window.addEventListener('scroll', updateHeader, { passive: true });
+        updateHeader();
+    }
+})();
